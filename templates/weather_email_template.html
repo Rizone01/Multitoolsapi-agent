@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Report</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .header {
+            text-align: center;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        .location {
+            font-size: 24px;
+            font-weight: bold;
+            color: #007bff;
+            margin-bottom: 10px;
+        }
+        .current-weather {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .temperature {
+            font-size: 48px;
+            font-weight: bold;
+            color: #dc3545;
+            text-align: center;
+            margin: 20px 0;
+        }
+        .description {
+            font-size: 18px;
+            text-align: center;
+            color: #6c757d;
+            margin-bottom: 20px;
+        }
+        .details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .detail-item {
+            background-color: white;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #007bff;
+        }
+        .detail-label {
+            font-weight: bold;
+            color: #495057;
+        }
+        .detail-value {
+            color: #6c757d;
+            margin-top: 5px;
+        }
+        .forecast {
+            margin-top: 30px;
+        }
+        .forecast-day {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #dee2e6;
+        }
+        .forecast-day:last-child {
+            border-bottom: none;
+        }
+        .day-name {
+            font-weight: bold;
+            color: #495057;
+        }
+        .day-temps {
+            color: #6c757d;
+        }
+        .day-condition {
+            color: #007bff;
+        }
+        .extreme-warning {
+            background-color: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 20px 0;
+            color: #856404;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #dee2e6;
+            color: #6c757d;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌤️ Weather Report</h1>
+            <div class="location">{{ location }}</div>
+        </div>
+
+        <div class="current-weather">
+            <div class="temperature">{{ temperature }}°C</div>
+            <div class="description">{{ description }}</div>
+            <div class="details">
+                <div class="detail-item">
+                    <div class="detail-label">Feels Like</div>
+                    <div class="detail-value">{{ feels_like }}°C</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Humidity</div>
+                    <div class="detail-value">{{ humidity }}%</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Pressure</div>
+                    <div class="detail-value">{{ pressure }} hPa</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Wind Speed</div>
+                    <div class="detail-value">{{ wind_speed }} m/s</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Sunrise</div>
+                    <div class="detail-value">{{ sunrise }}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Sunset</div>
+                    <div class="detail-value">{{ sunset }}</div>
+                </div>
+            </div>
+        </div>
+
+        {% if extreme_warning %}
+        <div class="extreme-warning">
+            <strong>⚠️ Extreme Weather Alert:</strong><br>
+            {{ extreme_warning }}
+        </div>
+        {% endif %}
+
+        {% if forecast %}
+        <div class="forecast">
+            <h3>📅 5-Day Forecast</h3>
+            {% for day in forecast %}
+            <div class="forecast-day">
+                <div class="day-name">{{ day.day_name }}</div>
+                <div class="day-condition">{{ day.description }}</div>
+                <div class="day-temps">{{ day.min_temp }}°C - {{ day.max_temp }}°C</div>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="footer">
+            <p>Generated by Email Weather Agent at {{ timestamp }}</p>
+            <p>Data provided by OpenWeatherMap</p>
+        </div>
+    </div>
+</body>
+</html>
